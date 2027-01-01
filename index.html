@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>棕色塵埃2 課金CP值表</title>
+<meta name="description" content="《棕色塵埃 2》官方禮包 CP 值互動試算表，支援新／中／老玩家普池票權重、付費鑽 90/200 換算、限定自選券折算與 CP 值排序。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="棕色塵埃2 課金CP值表">
+<meta property="og:description" content="《棕色塵埃 2》官方禮包 CP 值互動試算表，即時切換玩家類型、付費鑽換算、CP 值排序與深色模式。">
+<meta property="og:url" content="https://lyontw.github.io/bd2-pack-cp/">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23b83a34'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold'%3ECP%3C/text%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem("bd2_theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(_){document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}</script>
 <style>
   :root {
@@ -138,12 +146,17 @@
       <button class="pill active" data-val="1">折算33抽</button>
       <button class="pill" data-val="0">不計入</button>
     </div>
+    <div class="ctrl-group" data-ctrl="sort">
+      <span class="ctrl-label">排序：</span>
+      <button class="pill active" data-val="group">依截止日</button>
+      <button class="pill" data-val="cp">依CP值（低→高）</button>
+    </div>
   </div>
   <div class="strip-green">
     本表可點擊上方按鈕即時切換：普池票=1為新玩家用，普池票=0為老玩家用，普池票=0.4為中間玩家用。
   </div>
   <div class="strip-pink">
-    免費鑽按200一抽；付費鑽可切換90/200一抽；【名稱】紅字推薦買(≤15.5)、粗黑可買(≤20)；橘底為本次新增。禮包販售時間持續到截止日維護前（1.7/2.4為上午7:59）。
+    免費鑽按200一抽；付費鑽可切換90/200一抽；【名稱】紅字推薦買(≤15.5)、粗黑可買(≤20)；橘底為本次新增。參考基準：大小月卡 ≈ 7.0~7.5元/抽｜首充雙倍 ≈ 19~22元/抽。禮包販售時間持續到截止日維護前（1.7/2.4為上午7:59）。
   </div>
   <div class="table-wrap">
     <table>
@@ -163,7 +176,10 @@
     <p id="sourceLine"></p>
     <p>設計參考：表格版面與換算規則參考社群攻略表（藍白社野怪「氪金性價比」）。</p>
     <p>專案版權：© 2026 Lyon · MIT License · <a href="https://github.com/lyontw/bd2-pack-cp" target="_blank" rel="noopener">GitHub</a><a href="https://hits.sh/lyontw.github.io/bd2-pack-cp/" target="_blank" rel="noopener" title="今日 / 累積瀏覽次數"><img class="counter-badge" alt="Views" src="https://hits.sh/lyontw.github.io/bd2-pack-cp.svg?view=today-total&style=flat-square&label=views&color=b83a34" onerror="this.parentElement.style.display='none'"></a></p>
-    <p>免責宣告：本作《棕色塵埃 2》（BrownDust 2）之名稱、商品資料與相關權利均歸 NEOWIZ／GAMFS N 所有。本頁為非官方玩家試算工具，數據僅供參考，實際內容與價格請以遊戲內及官方公告為準。</p>
+    <p>問題回報：若發現資料誤植、計算錯誤或有功能建議，歡迎至 <a href="https://github.com/lyontw/bd2-pack-cp/issues" target="_blank" rel="noopener">GitHub Issues</a> 回報。</p>
+    <p>免責宣告：本作《棕色塵埃 2》（BrownDust 2）之名稱、商品內容與相關權利均歸 NEOWIZ／GAMFS N 所有；本網站為玩家自製之非官方工具，與官方無任何合作或隸屬關係。</p>
+    <p>試算提醒：本頁單抽價格、機率抽池期望值、自選折算與推薦標示皆為基於特定假設之參考估算，不構成任何消費或購買建議。各平台（iOS／Android／PC）實際售價、匯率或官方臨時異動皆可能與本頁不同，購買前請務必以遊戲內及官方公告為準；本專案與作者不對任何資料誤差或消費損失負責。機率商品屬機會中獎，請理性消費。</p>
+    <p>隱私說明：本頁僅於瀏覽器本機 localStorage 儲存深淺色主題設定，不蒐集個人資料或使用追蹤 Cookie；瀏覽計數徽章由第三方服務 Hits.sh 提供。</p>
   </footer>
 </div>
 
@@ -173,7 +189,7 @@
 <script>
 (function () {
   const releases = (window.BD2_RELEASES || []).slice().sort((a, b) => String(b.id).localeCompare(String(a.id)));
-  const state = { weight: 0.4, paid: 90, selector: 1 };
+  const state = { weight: 0.4, paid: 90, selector: 1, sort: "group" };
   const MODE_LABEL = {
     "1": "【新玩家】普池票=1紅票",
     "0.4": "【中間玩家】普池票=0.4紅票",
@@ -245,11 +261,64 @@
   }
 
   let currentRelease = null;
-  let currentPacks = [];
+
+  function renderPackRow(item, groupCell, calc) {
+    const { effTkt, draws, ppp } = calc;
+    const newCls = item.is_new ? " is-new" : "";
+    return `<tr class="row-pack">${groupCell}`
+      + `<td class="c">${esc(item.limit)}</td>`
+      + `<td class="col-name ${recClass(ppp)}${newCls}">${esc(item.name)}</td>`
+      + `<td class="n cell-draws">${draws.toFixed(1)}</td>`
+      + `<td class="n cell-ppp">${ppp !== null ? ppp.toFixed(2) : "9999"}</td>`
+      + `<td class="n">${fmtInt(item.twd)}</td>`
+      + `<td class="n">${fmtInt(item.free_gems)}</td>`
+      + `<td class="n cell-tkt">${fmtTkt(effTkt)}</td>`
+      + `<td class="n">${fmtInt(item.selective_tickets)}</td>`
+      + `<td class="n">${fmtInt(item.paid_gems)}</td>`
+      + `<td class="c">${esc(item.gold || "")}</td>`
+      + `<td class="n">${fmtInt(item.rice)}</td>`
+      + `<td class="col-other">${esc(item.other || "")}</td></tr>`;
+  }
+
+  function renderTableBody() {
+    if (!currentRelease) return;
+    const rows = [];
+    if (state.sort === "cp") {
+      const entries = [];
+      for (const grp of currentRelease.groups || []) {
+        for (const item of grp.items || []) {
+          if (item.note) continue;
+          entries.push({ item, groupLabel: grp.label, calc: calcPack(item) });
+        }
+      }
+      entries.sort((a, b) => {
+        const pa = a.calc.ppp === null ? Infinity : a.calc.ppp;
+        const pb = b.calc.ppp === null ? Infinity : b.calc.ppp;
+        return pa !== pb ? pa - pb : a.item.twd - b.item.twd;
+      });
+      for (const e of entries) {
+        rows.push(renderPackRow(e.item, `<td class="col-group">${esc(e.groupLabel)}</td>`, e.calc));
+      }
+    } else {
+      for (const grp of currentRelease.groups || []) {
+        const items = grp.items || [];
+        items.forEach((item, idx) => {
+          const groupCell = idx === 0
+            ? `<td class="col-group" rowspan="${items.length}">${esc(grp.label)}</td>`
+            : "";
+          if (item.note) {
+            rows.push(`<tr class="row-note">${groupCell}<td colspan="12">${esc(item.note)}</td></tr>`);
+            return;
+          }
+          rows.push(renderPackRow(item, groupCell, calcPack(item)));
+        });
+      }
+    }
+    document.getElementById("packBody").innerHTML = rows.join("");
+  }
 
   function renderRelease(release) {
     currentRelease = release;
-    currentPacks = [];
 
     const title = release.meta && release.meta.title ? release.meta.title : release.id;
     document.title = `棕色塵埃2 課金CP值表 — ${title}`;
@@ -257,39 +326,7 @@
     document.getElementById("publishedAt").textContent =
       release.meta && release.meta.published_at ? `發布日：${release.meta.published_at}` : "";
 
-    const rows = [];
-    for (const grp of release.groups || []) {
-      const items = grp.items || [];
-      items.forEach((item, idx) => {
-        const groupCell = idx === 0
-          ? `<td class="col-group" rowspan="${items.length}">${esc(grp.label)}</td>`
-          : "";
-        if (item.note) {
-          rows.push(`<tr class="row-note">${groupCell}<td colspan="12">${esc(item.note)}</td></tr>`);
-          return;
-        }
-        const packIdx = currentPacks.length;
-        currentPacks.push(item);
-        const { effTkt, draws, ppp } = calcPack(item);
-        const newCls = item.is_new ? " is-new" : "";
-        rows.push(
-          `<tr class="row-pack" data-idx="${packIdx}">${groupCell}`
-          + `<td class="c">${esc(item.limit)}</td>`
-          + `<td class="col-name ${recClass(ppp)}${newCls}">${esc(item.name)}</td>`
-          + `<td class="n cell-draws">${draws.toFixed(1)}</td>`
-          + `<td class="n cell-ppp">${ppp !== null ? ppp.toFixed(2) : "9999"}</td>`
-          + `<td class="n">${fmtInt(item.twd)}</td>`
-          + `<td class="n">${fmtInt(item.free_gems)}</td>`
-          + `<td class="n cell-tkt">${fmtTkt(effTkt)}</td>`
-          + `<td class="n">${fmtInt(item.selective_tickets)}</td>`
-          + `<td class="n">${fmtInt(item.paid_gems)}</td>`
-          + `<td class="c">${esc(item.gold || "")}</td>`
-          + `<td class="n">${fmtInt(item.rice)}</td>`
-          + `<td class="col-other">${esc(item.other || "")}</td></tr>`
-        );
-      });
-    }
-    document.getElementById("packBody").innerHTML = rows.join("");
+    renderTableBody();
 
     const cards = [];
     if (release.paid_gem_shop) {
@@ -340,16 +377,7 @@
 
   function recompute() {
     document.getElementById("modeBadge").textContent = MODE_LABEL[String(state.weight)];
-    document.querySelectorAll("tr.row-pack").forEach((tr) => {
-      const item = currentPacks[Number(tr.dataset.idx)];
-      const { effTkt, draws, ppp } = calcPack(item);
-      tr.querySelector(".cell-tkt").textContent = fmtTkt(effTkt);
-      tr.querySelector(".cell-draws").textContent = draws.toFixed(1);
-      tr.querySelector(".cell-ppp").textContent = ppp !== null ? ppp.toFixed(2) : "9999";
-      const nameTd = tr.querySelector(".col-name");
-      nameTd.classList.remove("rec-high", "rec-mid", "rec-low");
-      nameTd.classList.add(recClass(ppp));
-    });
+    renderTableBody();
   }
 
   document.querySelectorAll(".ctrl-group").forEach((grp) => {
@@ -358,7 +386,7 @@
       btn.addEventListener("click", () => {
         grp.querySelectorAll(".pill").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        state[key] = Number(btn.dataset.val);
+        state[key] = key === "sort" ? btn.dataset.val : Number(btn.dataset.val);
         recompute();
       });
     });
