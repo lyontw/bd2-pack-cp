@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>棕色塵埃2 課金CP值表</title>
+<script>try{var t=localStorage.getItem("bd2_theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(_){document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}</script>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #222222;
+    --muted: #666666;
+    --border: #888888;
+    --topbar-bg: #d9ead3;
+    --badge-bg: #b6d7a8;
+    --controls-bg: #eef5eb;
+    --strip-green: #e2efda;
+    --strip-pink: #f4cccc;
+    --strip-pink-text: #660000;
+    --thead-bg: #b83a34;
+    --sub-thead-bg: #595959;
+    --group-bg: #f3f3f3;
+    --note-bg: #f7f7f7;
+    --note-text: #444444;
+    --new-bg: #fce4d6;
+    --rec-high: #c00000;
+    --rec-mid: #000000;
+    --rec-low: #333333;
+    --pill-bg: #ffffff;
+    --pill-text: #222222;
+    --pill-border: #777777;
+    --pill-active-bg: #b83a34;
+    --pill-active-border: #8c2723;
+    --input-bg: #ffffff;
+    --chip-bg: #f3f3f3;
+    --chip-border: #cccccc;
+    --link: #1a56b0;
+  }
+  html[data-theme="dark"] {
+    --bg: #14161a;
+    --text: #e6e8ec;
+    --muted: #9aa2b1;
+    --border: #3a404c;
+    --topbar-bg: #1f3024;
+    --badge-bg: #2d4a35;
+    --controls-bg: #1b241f;
+    --strip-green: #1d2b22;
+    --strip-pink: #361f22;
+    --strip-pink-text: #f5b7b7;
+    --thead-bg: #8c2c27;
+    --sub-thead-bg: #2c313b;
+    --group-bg: #1d2128;
+    --note-bg: #1a1e25;
+    --note-text: #b8c0ce;
+    --new-bg: #3b2a1e;
+    --rec-high: #ff7b7b;
+    --rec-mid: #ffffff;
+    --rec-low: #c5ccd8;
+    --pill-bg: #232832;
+    --pill-text: #e6e8ec;
+    --pill-border: #4d5566;
+    --pill-active-bg: #b83a34;
+    --pill-active-border: #d4554f;
+    --input-bg: #232832;
+    --chip-bg: #232832;
+    --chip-border: #3f4654;
+    --link: #7db8ff;
+  }
+  body { font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; margin: 16px; background: var(--bg); color: var(--text); font-size: 13px; }
+  a { color: var(--link); }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: var(--topbar-bg); border: 1px solid var(--border); padding: 8px 12px; font-weight: bold; }
+  .badge { background: var(--badge-bg); padding: 3px 10px; border-radius: 3px; font-size: 14px; }
+  .title { font-size: 18px; letter-spacing: 1px; }
+  .release-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: normal; font-size: 12px; }
+  .release-bar select { font-family: inherit; font-size: 12px; padding: 3px 6px; border: 1px solid var(--pill-border); border-radius: 3px; background: var(--input-bg); color: var(--text); }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; background: var(--controls-bg); border: 1px solid var(--border); border-top: 0; padding: 6px 12px; }
+  .ctrl-group { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .ctrl-label { font-weight: bold; margin-right: 4px; }
+  .pill { border: 1px solid var(--pill-border); background: var(--pill-bg); color: var(--pill-text); padding: 3px 9px; cursor: pointer; border-radius: 3px; font-size: 12px; font-family: inherit; }
+  .pill.active { background: var(--pill-active-bg); color: #fff; border-color: var(--pill-active-border); font-weight: bold; }
+  .strip-green { background: var(--strip-green); border: 1px solid var(--border); border-top: 0; padding: 4px 12px; text-align: center; font-size: 12px; }
+  .strip-pink { background: var(--strip-pink); border: 1px solid var(--border); border-top: 0; padding: 4px 12px; text-align: center; font-size: 12px; color: var(--strip-pink-text); }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; margin-top: 0; font-size: 12px; }
+  th, td { border: 1px solid var(--border); padding: 4px 6px; vertical-align: middle; }
+  thead th { background: var(--thead-bg); color: #fff; font-weight: bold; text-align: center; white-space: nowrap; }
+  .col-group { background: var(--group-bg); text-align: center; font-weight: bold; width: 72px; white-space: nowrap; }
+  .col-name { font-size: 12px; }
+  .col-name.is-new { background: var(--new-bg); }
+  .rec-high { color: var(--rec-high); font-weight: bold; }
+  .rec-mid { color: var(--rec-mid); font-weight: bold; }
+  .rec-low { color: var(--rec-low); }
+  .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .c { text-align: center; white-space: nowrap; }
+  .col-other { text-align: left; }
+  .cell-draws, .cell-ppp { font-weight: bold; }
+  .row-note td:not(.col-group) { background: var(--note-bg); color: var(--note-text); font-size: 11.5px; padding: 4px 8px; }
+  .appendix { margin-top: 18px; display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .card { border: 1px solid var(--border); }
+  .card-title { background: var(--topbar-bg); border-bottom: 1px solid var(--border); padding: 6px 10px; font-weight: bold; font-size: 14px; }
+  .card table th { background: var(--sub-thead-bg); color: #fff; }
+  .opt-best td { background: var(--new-bg); font-weight: bold; }
+  .costumes { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 10px 12px; }
+  .costumes li { background: var(--chip-bg); border: 1px solid var(--chip-border); border-radius: 3px; padding: 3px 9px; }
+  .meta-foot { margin-top: 10px; font-size: 11.5px; color: var(--muted); word-break: break-all; }
+  .empty { padding: 24px; text-align: center; border: 1px solid var(--border); border-top: 0; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="badge" id="modeBadge">【中間玩家】普池票=0.4紅票</span>
+    <span class="title" id="pageTitle">課金性價比</span>
+    <div class="release-bar">
+      <label for="releaseSelect">期數：</label>
+      <select id="releaseSelect"></select>
+      <span id="publishedAt"></span>
+      <button id="themeToggle" class="pill" type="button" title="切換深色/淺色主題"></button>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="ctrl-group" data-ctrl="weight">
+      <span class="ctrl-label">玩家類型：</span>
+      <button class="pill" data-val="1">新玩家 (普池票=1)</button>
+      <button class="pill active" data-val="0.4">中間玩家 (普池票=0.4)</button>
+      <button class="pill" data-val="0">老玩家 (普池票=0)</button>
+    </div>
+    <div class="ctrl-group" data-ctrl="paid">
+      <span class="ctrl-label">付費鑽換算：</span>
+      <button class="pill active" data-val="90">90鑽/抽（日抽標準）</button>
+      <button class="pill" data-val="200">200鑽/抽</button>
+    </div>
+    <div class="ctrl-group" data-ctrl="selector">
+      <span class="ctrl-label">限定自選券：</span>
+      <button class="pill active" data-val="1">折算33抽</button>
+      <button class="pill" data-val="0">不計入</button>
+    </div>
+  </div>
+  <div class="strip-green">
+    本表可點擊上方按鈕即時切換：普池票=1為新玩家用，普池票=0為老玩家用，普池票=0.4為中間玩家用。
+  </div>
+  <div class="strip-pink">
+    免費鑽按200一抽；付費鑽可切換90/200一抽；【名稱】紅字推薦買(≤15.5)、粗黑可買(≤20)；橘底為本次新增。禮包販售時間持續到截止日維護前（1.7/2.4為上午7:59）。
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>類型</th><th>購買限制</th><th>名稱</th><th>總抽數</th><th>一抽價格</th>
+          <th>台幣</th><th>免費鑽</th><th>票</th><th>普池票</th><th>付費鑽</th>
+          <th>金幣</th><th>米飯</th><th>其他</th>
+        </tr>
+      </thead>
+      <tbody id="packBody"></tbody>
+    </table>
+  </div>
+
+  <div class="appendix" id="appendix"></div>
+  <div class="meta-foot" id="metaFoot"></div>
+</div>
+
+<!-- 新增期數時，在下方補上一行 <script src="data/YYYYMMDD.js"></script> 即可 -->
+<script src="data/20261231.js"></script>
+
+<script>
+(function () {
+  const releases = (window.BD2_RELEASES || []).slice().sort((a, b) => String(b.id).localeCompare(String(a.id)));
+  const state = { weight: 0.4, paid: 90, selector: 1 };
+  const MODE_LABEL = {
+    "1": "【新玩家】普池票=1紅票",
+    "0.4": "【中間玩家】普池票=0.4紅票",
+    "0": "【老玩家】普池票=0紅票"
+  };
+
+  function esc(val) {
+    return String(val ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function fmtInt(v) {
+    if (!v) return "";
+    const n = Number(v);
+    return Number.isFinite(n) && n !== 0 ? n.toLocaleString() : "";
+  }
+
+  function fmtTkt(v) {
+    if (!v) return "";
+    const n = Number(v);
+    return Number.isInteger(n) ? n.toLocaleString() : n.toFixed(3).replace(/\.?0+$/, "");
+  }
+
+  function calcPack(item) {
+    const effTkt = (item.tickets || 0) + (state.selector ? (item.bonus_selector_draws || 0) : 0);
+    const draws = (item.free_gems || 0) / 200
+      + effTkt
+      + (item.selective_tickets || 0) * state.weight
+      + (item.paid_gems || 0) / state.paid;
+    const ppp = draws > 0 ? item.twd / draws : null;
+    return { effTkt, draws, ppp };
+  }
+
+  function recClass(ppp) {
+    if (ppp !== null && ppp <= 15.5) return "rec-high";
+    if (ppp !== null && ppp <= 20.0) return "rec-mid";
+    return "rec-low";
+  }
+
+  function calcShopOptimal(shop) {
+    const tiers = shop.tiers.slice().sort((a, b) => a.price - b.price);
+    let cumTickets = 0;
+    return shop.milestones.map((ms) => {
+      cumTickets += ms.tickets;
+      let remaining = ms.count;
+      let totalGems = 0;
+      const plan = [];
+      for (const t of tiers) {
+        if (remaining <= 0) break;
+        const take = Math.min(remaining, t.limit);
+        totalGems += take * t.price;
+        const label = t.price === 0 ? "免費" : `${t.price.toLocaleString()}鑽`;
+        plan.push(`${label}×${take}`);
+        remaining -= take;
+      }
+      return {
+        count: ms.count,
+        reward: ms.tickets,
+        cumTickets,
+        totalGems,
+        gemsPerPull: cumTickets > 0 ? totalGems / cumTickets : null,
+        plan: plan.join(" + ")
+      };
+    });
+  }
+
+  let currentRelease = null;
+  let currentPacks = [];
+
+  function renderRelease(release) {
+    currentRelease = release;
+    currentPacks = [];
+
+    const title = release.meta && release.meta.title ? release.meta.title : release.id;
+    document.title = `棕色塵埃2 課金CP值表 — ${title}`;
+    document.getElementById("pageTitle").textContent = `課金性價比　${title}`;
+    document.getElementById("publishedAt").textContent =
+      release.meta && release.meta.published_at ? `發布日：${release.meta.published_at}` : "";
+
+    const rows = [];
+    for (const grp of release.groups || []) {
+      const items = grp.items || [];
+      items.forEach((item, idx) => {
+        const groupCell = idx === 0
+          ? `<td class="col-group" rowspan="${items.length}">${esc(grp.label)}</td>`
+          : "";
+        if (item.note) {
+          rows.push(`<tr class="row-note">${groupCell}<td colspan="12">${esc(item.note)}</td></tr>`);
+          return;
+        }
+        const packIdx = currentPacks.length;
+        currentPacks.push(item);
+        const { effTkt, draws, ppp } = calcPack(item);
+        const newCls = item.is_new ? " is-new" : "";
+        rows.push(
+          `<tr class="row-pack" data-idx="${packIdx}">${groupCell}`
+          + `<td class="c">${esc(item.limit)}</td>`
+          + `<td class="col-name ${recClass(ppp)}${newCls}">${esc(item.name)}</td>`
+          + `<td class="n cell-draws">${draws.toFixed(1)}</td>`
+          + `<td class="n cell-ppp">${ppp !== null ? ppp.toFixed(2) : "9999"}</td>`
+          + `<td class="n">${fmtInt(item.twd)}</td>`
+          + `<td class="n">${fmtInt(item.free_gems)}</td>`
+          + `<td class="n cell-tkt">${fmtTkt(effTkt)}</td>`
+          + `<td class="n">${fmtInt(item.selective_tickets)}</td>`
+          + `<td class="n">${fmtInt(item.paid_gems)}</td>`
+          + `<td class="c">${esc(item.gold || "")}</td>`
+          + `<td class="n">${fmtInt(item.rice)}</td>`
+          + `<td class="col-other">${esc(item.other || "")}</td></tr>`
+        );
+      });
+    }
+    document.getElementById("packBody").innerHTML = rows.join("");
+
+    const cards = [];
+    if (release.paid_gem_shop) {
+      const shop = release.paid_gem_shop;
+      const tierRows = shop.tiers.map((t) =>
+        `<tr><td class="c">${esc(t.currency)}</td>`
+        + `<td class="n">${t.price ? t.price.toLocaleString() : "免費"}</td>`
+        + `<td class="c">${esc(t.limit)}</td>`
+        + `<td class="col-other">${esc(t.items)}</td></tr>`
+      ).join("");
+      const optList = calcShopOptimal(shop);
+      const validRates = optList.filter((r) => r.gemsPerPull !== null).map((r) => r.gemsPerPull);
+      const minRate = validRates.length ? Math.min(...validRates) : null;
+      const optRows = optList.map((r) => {
+        const bestCls = minRate !== null && r.gemsPerPull === minRate ? " class=\"opt-best\"" : "";
+        const rateStr = r.gemsPerPull !== null ? `${r.gemsPerPull.toFixed(2)} 鑽/抽` : "-";
+        return `<tr${bestCls}><td class="c">${r.count} 次</td>`
+          + `<td class="n">+${r.reward}（累計 ${r.cumTickets} 抽）</td>`
+          + `<td class="n">${r.totalGems.toLocaleString()}</td>`
+          + `<td class="n"><strong>${rateStr}</strong></td>`
+          + `<td class="col-other">${esc(r.plan)}</td></tr>`;
+      }).join("");
+      cards.push(
+        `<div class="card"><div class="card-title">${esc(shop.title)} — 商品內容</div>`
+        + `<div class="table-wrap"><table><thead><tr><th>販售貨幣</th><th>價格</th><th>限購次數</th><th>單次道具內容</th></tr></thead><tbody>${tierRows}</tbody></table></div></div>`
+      );
+      cards.push(
+        `<div class="card"><div class="card-title">${esc(shop.title)} — 累積購買次數最省付費鑽策略（含免費商品計次）</div>`
+        + `<div class="table-wrap"><table><thead><tr><th>累積次數</th><th>抽抽樂券獎勵</th><th>最低付費鑽</th><th>等效每抽</th><th>最省買法</th></tr></thead><tbody>${optRows}</tbody></table></div></div>`
+      );
+    }
+
+    if (release.limited_banner) {
+      const banner = release.limited_banner;
+      const items = (banner.costumes || []).map((c) => `<li>${esc(c)}</li>`).join("");
+      cards.push(
+        `<div class="card"><div class="card-title">${esc(banner.title)}</div>`
+        + `<ul class="costumes">${items}</ul></div>`
+      );
+    }
+    document.getElementById("appendix").innerHTML = cards.join("");
+
+    const src = release.meta && release.meta.source_url ? release.meta.source_url : "";
+    document.getElementById("metaFoot").innerHTML = src
+      ? `資料來源：<a href="${esc(src)}" target="_blank" rel="noopener">${esc(src)}</a>`
+      : "";
+  }
+
+  function recompute() {
+    document.getElementById("modeBadge").textContent = MODE_LABEL[String(state.weight)];
+    document.querySelectorAll("tr.row-pack").forEach((tr) => {
+      const item = currentPacks[Number(tr.dataset.idx)];
+      const { effTkt, draws, ppp } = calcPack(item);
+      tr.querySelector(".cell-tkt").textContent = fmtTkt(effTkt);
+      tr.querySelector(".cell-draws").textContent = draws.toFixed(1);
+      tr.querySelector(".cell-ppp").textContent = ppp !== null ? ppp.toFixed(2) : "9999";
+      const nameTd = tr.querySelector(".col-name");
+      nameTd.classList.remove("rec-high", "rec-mid", "rec-low");
+      nameTd.classList.add(recClass(ppp));
+    });
+  }
+
+  document.querySelectorAll(".ctrl-group").forEach((grp) => {
+    const key = grp.dataset.ctrl;
+    grp.querySelectorAll(".pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        grp.querySelectorAll(".pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state[key] = Number(btn.dataset.val);
+        recompute();
+      });
+    });
+  });
+
+  const themeBtn = document.getElementById("themeToggle");
+  function syncThemeLabel() {
+    const isDark = document.documentElement.dataset.theme === "dark";
+    themeBtn.textContent = isDark ? "☀️ 淺色" : "🌙 深色";
+  }
+  syncThemeLabel();
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("bd2_theme", next); } catch (_) {}
+    syncThemeLabel();
+  });
+
+  if (!releases.length) {
+    document.getElementById("packBody").innerHTML = '<tr><td colspan="13" class="empty">尚無禮包資料</td></tr>';
+    return;
+  }
+
+  const select = document.getElementById("releaseSelect");
+  select.innerHTML = releases.map((r) => {
+    const label = r.meta && r.meta.title ? `${r.id}｜${r.meta.title}` : r.id;
+    return `<option value="${esc(r.id)}">${esc(label)}</option>`;
+  }).join("");
+
+  const requested = new URLSearchParams(location.search).get("v");
+  const initial = releases.find((r) => String(r.id) === String(requested)) || releases[0];
+  select.value = initial.id;
+  renderRelease(initial);
+
+  select.addEventListener("change", () => {
+    const picked = releases.find((r) => String(r.id) === select.value);
+    if (!picked) return;
+    renderRelease(picked);
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set("v", picked.id);
+      history.replaceState(null, "", url.toString());
+    } catch (_) {
+      // Ignore history API restrictions on file://
+    }
+  });
+})();
+</script>
+</body>
+</html>
