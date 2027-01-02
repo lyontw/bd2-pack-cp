@@ -43,6 +43,12 @@
     --chip-bg: #f3f3f3;
     --chip-border: #cccccc;
     --link: #1a56b0;
+    --foot-bg: #fafafa;
+    --foot-border: #e0e0e0;
+    --foot-divider: #ececec;
+    --foot-text: #7a7a7a;
+    --foot-label: #666666;
+    --foot-link: #5c7ea6;
   }
   html[data-theme="dark"] {
     --bg: #14161a;
@@ -73,6 +79,12 @@
     --chip-bg: #232832;
     --chip-border: #3f4654;
     --link: #7db8ff;
+    --foot-bg: #181b21;
+    --foot-border: #2a303c;
+    --foot-divider: #232833;
+    --foot-text: #7d8594;
+    --foot-label: #969fae;
+    --foot-link: #6d92bc;
   }
   body { font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; margin: 16px; background: var(--bg); color: var(--text); font-size: 13px; }
   a { color: var(--link); }
@@ -111,8 +123,18 @@
   .opt-best td { background: var(--new-bg); font-weight: bold; }
   .costumes { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 10px 12px; }
   .costumes li { background: var(--chip-bg); border: 1px solid var(--chip-border); border-radius: 3px; padding: 3px 9px; }
-  .meta-foot { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); line-height: 1.65; word-break: break-word; }
-  .meta-foot p { margin: 2px 0; }
+  .meta-foot { margin-top: 20px; padding: 12px 16px; border: 1px solid var(--foot-border); border-radius: 4px; background: var(--foot-bg); font-size: 11.5px; color: var(--foot-text); line-height: 1.7; word-break: break-word; }
+  .meta-foot a { color: var(--foot-link); text-decoration: underline; text-underline-offset: 2px; }
+  .meta-foot a:hover { color: var(--link); }
+  .meta-list { margin: 0; display: grid; grid-template-columns: 5.5em 1fr; gap: 5px 10px; }
+  .meta-list + .meta-list { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--foot-divider); }
+  .meta-list dt { margin: 0; color: var(--foot-label); font-weight: bold; white-space: nowrap; }
+  .meta-list dd { margin: 0; }
+  @media (max-width: 560px) {
+    .meta-foot { padding: 10px 12px; }
+    .meta-list { grid-template-columns: 1fr; gap: 2px; }
+    .meta-list dt:not(:first-child) { margin-top: 6px; }
+  }
   .empty { padding: 24px; text-align: center; border: 1px solid var(--border); border-top: 0; color: var(--muted); }
 </style>
 </head>
@@ -148,7 +170,7 @@
     <div class="ctrl-group" data-ctrl="sort">
       <span class="ctrl-label">排序：</span>
       <button class="pill active" data-val="group">依截止日</button>
-      <button class="pill" data-val="cp">依CP值（低→高）</button>
+      <button class="pill" data-val="cp">依一抽價格（低→高）</button>
     </div>
   </div>
   <div class="strip-green">
@@ -172,13 +194,26 @@
 
   <div class="appendix" id="appendix"></div>
   <footer class="meta-foot" id="metaFoot">
-    <p id="sourceLine"></p>
-    <p>設計參考：表格版面與換算規則參考社群攻略表（藍白社野怪「氪金性價比」）。</p>
-    <p>專案版權：© 2026 Lyon · MIT License · <a href="https://github.com/lyontw/bd2-pack-cp" target="_blank" rel="noopener">GitHub</a></p>
-    <p>問題回報：若發現資料誤植、計算錯誤或有功能建議，歡迎至 <a href="https://github.com/lyontw/bd2-pack-cp/issues" target="_blank" rel="noopener">GitHub Issues</a> 回報。</p>
-    <p>免責宣告：本作《棕色塵埃 2》（BrownDust 2）之名稱、商品內容與相關權利均歸 NEOWIZ／GAMFS N 所有；本網站為玩家自製之非官方工具，與官方無任何合作或隸屬關係。</p>
-    <p>試算提醒：本頁單抽價格、機率抽池期望值、自選折算與推薦標示皆為基於特定假設之參考估算，不構成任何消費或購買建議。各平台（iOS／Android／PC）實際售價、匯率或官方臨時異動皆可能與本頁不同，購買前請務必以遊戲內及官方公告為準；本專案與作者不對任何資料誤差或消費損失負責。機率商品屬機會中獎，請理性消費。</p>
-    <p>隱私說明：本頁完全無廣告、無第三方追蹤與外部請求，僅於瀏覽器本機 localStorage 儲存深淺色主題設定，不蒐集任何個人資料或使用追蹤 Cookie。</p>
+    <dl class="meta-list">
+      <dt>資料來源</dt>
+      <dd id="sourceLine"></dd>
+      <dt>設計參考</dt>
+      <dd>表格版面與換算規則參考社群攻略表（藍白社野怪「氪金性價比」）。</dd>
+      <dt>目前版本</dt>
+      <dd>v1.0.1 · <a href="https://github.com/lyontw/bd2-pack-cp/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新紀錄</a></dd>
+      <dt>專案版權</dt>
+      <dd>© 2026 Lyon · MIT License · <a href="https://github.com/lyontw/bd2-pack-cp" target="_blank" rel="noopener">GitHub</a></dd>
+      <dt>問題回報</dt>
+      <dd>若發現資料誤植、計算錯誤或有功能建議，歡迎至 <a href="https://github.com/lyontw/bd2-pack-cp/issues" target="_blank" rel="noopener">GitHub Issues</a> 回報。</dd>
+    </dl>
+    <dl class="meta-list">
+      <dt>免責宣告</dt>
+      <dd>本作《棕色塵埃 2》（BrownDust 2）之名稱、商品內容與相關權利均歸 NEOWIZ／GAMFS N 所有；本網站為玩家自製之非官方工具，與官方無任何合作或隸屬關係。</dd>
+      <dt>試算提醒</dt>
+      <dd>本頁單抽價格、機率抽池期望值、自選折算與推薦標示皆為基於特定假設之參考估算，不構成任何消費或購買建議。各平台（iOS／Android／PC）實際售價、匯率或官方臨時異動皆可能與本頁不同，購買前請務必以遊戲內及官方公告為準；本專案與作者不對任何資料誤差或消費損失負責。機率商品屬機會中獎，請理性消費。</dd>
+      <dt>隱私說明</dt>
+      <dd>本頁完全無廣告、無第三方追蹤與外部請求，僅於瀏覽器本機 localStorage 儲存深淺色主題設定，不蒐集任何個人資料或使用追蹤 Cookie。</dd>
+    </dl>
   </footer>
 </div>
 
@@ -370,8 +405,8 @@
 
     const src = release.meta && release.meta.source_url ? release.meta.source_url : "";
     document.getElementById("sourceLine").innerHTML = src
-      ? `資料來源：《棕色塵埃 2》官方公告 — <a href="${esc(src)}" target="_blank" rel="noopener">${esc(src)}</a>`
-      : "資料來源：《棕色塵埃 2》官方公告";
+      ? `<a href="${esc(src)}" target="_blank" rel="noopener" title="${esc(src)}">《棕色塵埃 2》官方公告</a>`
+      : "《棕色塵埃 2》官方公告";
   }
 
   function recompute() {
